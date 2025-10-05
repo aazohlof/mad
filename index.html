@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Please Forgive Me 🙈</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #f8d7ff, #cceaff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      background-color: #ffcc70;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ffb347;
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: 1.5rem;
+      color: #444;
+      display: none;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    #ps {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #222;
+      display: none;
+      font-style: italic;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 4s linear forwards;
+      color: red;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-500px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey... please don’t be mad at me 🙈</h1>
+  <div class="buttons">
+    <button id="forgiveBtn">Forgive You 💖</button>
+    <button id="madBtn">Still Mad 😠</button>
+  </div>
+  <div id="message">
+    <p>You know I can’t stay happy if you’re upset.</p>
+    <p>I promise to annoy you less (okay… maybe just a little 😜).</p>
+    <p>I don’t need the sun, the moon, or the stars… just your smile to light me up.</p>
+    <p>Now that you forgave me, can we go back to being the cutest duo ever? 💕</p>
+  </div>
+  <div id="ps">P.S: I’ll never stop trying to make you smile 😘</div>
+
+  <script>
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const madBtn = document.getElementById("madBtn");
+    const message = document.getElementById("message");
+    const ps = document.getElementById("ps");
+
+    // Show message + hearts + P.S
+    forgiveBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      ps.style.display = "block";
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    });
+
+    // Make the "Still Mad" button run away
+    madBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - madBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - madBtn.offsetHeight);
+      madBtn.style.position = "absolute";
+      madBtn.style.left = `${x}px`;
+      madBtn.style.top = `${y}px`;
+    });
+  </script>
+</body>
+</html>
